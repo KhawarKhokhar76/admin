@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { DM_Mono, DM_Sans } from "next/font/google";
+import "./globals.css";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  variable: "--font-dm-mono",
+  weight: ["400", "500"],
+});
+
+export const metadata: Metadata = {
+  title: "Lead Mining - Admin Panel",
+  description: "Lead Mining Tool Administration",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${dmSans.variable} ${dmMono.variable}`}>
+      <body className="font-[var(--font-dm-sans)]">{children}</body>
+    </html>
+  );
+}
